@@ -60,7 +60,8 @@ dsh plugin --profile web add dsh-go-sensenova-pool
 | 402 需要付费 | 移到队列末尾 |
 | 429 额度耗尽（`entitlement exhausted`） | 移到队列末尾 |
 | 429 临时限流（`tpm/rpm`、`rate limit`） | 冷却 30s 起、按次数翻倍，换下一个 Key |
-| 5xx / 网络错误 | 冷却 20s，换下一个 Key |
+| 5xx 服务器错误 | 冷却 20s，换下一个 Key |
+| 网络错误（fetch failed、超时） | 不消耗尝试次数；第 3 次起退避 1s→2s→4s→8s（最高 8s），总等待不超过 90s 预算 |
 | 400 模型问题 | 换兜底模型 |
 
 排队顺序：没用过的新 Key 优先 → 健康 Key 轮询 → 好 Key 都在冷却时**先等冷却** → 实在没得等才用队尾。队尾的 Key 哪天恢复了会自动回到前面。
@@ -76,6 +77,10 @@ dsh plugin --profile web add dsh-go-sensenova-pool
 | `SENSENOVA_POOL_MAX_ATTEMPTS` | `24` | 一次请求总尝试上限 |
 | `SENSENOVA_POOL_WAIT_BUDGET_MS` | `90000` | 等冷却的总预算 |
 | `SENSENOVA_POOL_MODEL_COOLDOWN_MS` | `10000` | 模型整体限流时的冷却 |
+| `SENSENOVA_POOL_NET_BACKOFF_MS` | `1000` | 网络错误退避基数 |
+| `SENSENOVA_POOL_NET_BACKOFF_MAX_MS` | `8000` | 单次退避上限 |
+| `SENSENOVA_POOL_NET_BACKOFF_AFTER` | `2` | 连续几次网络错误后才开始退避 |
+| `SENSENOVA_POOL_STRIP_REASONING` | 默认开；`0` 关闭 | 剥掉历史 assistant 消息里重放的 reasoning 字段，省 token 且避免模型反复重述旧分析 |
 | `SENSENOVA_POOL_DATA_DIR` | `~/.dsh/sensenova-pool` | 数据目录 |
 
 运维接口（仅本机）：
