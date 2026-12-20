@@ -37,6 +37,8 @@ dsh plugin --profile web add dsh-go-sensenova-pool
 重启后插件会自动在 `设置 › 模型 › 自定义` 里创建「商汤 Key 池」渠道（基址 `http://127.0.0.1:8791/v1`，Key 引用 `SENSENOVA_POOL_TOKEN`），没有自动出现时可以手动点「添加渠道」：
 协议 OpenAI 兼容，地址 `http://127.0.0.1:8791/v1`，API Key 填 `~/.dsh/sensenova-pool/token.txt` 里的内容。
 
+**「快速操控」里选模型**：dsh-go 的快速操控只列出 App 本机安全存储里有 Key 的渠道，引擎里自动配置的 Key 它看不到。在「商汤 Key 池」面板点「复制网关 Key」，再到 `设置 › 模型 › 商汤 Key 池` 的 API Key 里粘贴保存一次即可（值就是 `~/.dsh/sensenova-pool/token.txt`）。
+
 然后在「选择模型」里选 **商汤 Key 池** 分组下的模型，目前提供：
 
 - DeepSeek Flash（默认）
