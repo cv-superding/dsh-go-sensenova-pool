@@ -1,0 +1,62 @@
+{
+  "name": "dsh-go-sensenova-pool",
+  "version": "0.1.0",
+  "description": "多 Key 轮换网关：把一串 OpenAI 兼容 API Key 组成池子，限流/失效自动换 Key，模型回复不断连。带 dsh-go 原生状态条和面板。",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh-go",
+    "dsh-plugin",
+    "openai-compatible",
+    "key-rotation",
+    "sensenova"
+  ],
+  "license": "MIT",
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "商汤 Key 池",
+      "en": "Key Pool"
+    },
+    "icon": "model",
+    "capabilities": [
+      "files"
+    ],
+    "contributes": {
+      "composer.strip": [
+        {
+          "id": "sensenova-pool",
+          "icon": "model",
+          "panel": "pool"
+        }
+      ],
+      "panels": [
+        {
+          "id": "pool",
+          "title": {
+            "zh": "商汤 Key 池",
+            "en": "Key Pool"
+          },
+          "icon": "model",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# 一行一个 Key，sk- 开头；# 开头是注释
+# 把本文件复制到 ~/.dsh/sensenova-pool/keys.txt 后填上自己的 Key
+sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx

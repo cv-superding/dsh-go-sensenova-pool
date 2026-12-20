@@ -1,0 +1,8 @@
+# 用户数据（绝不能提交）
+keys.txt
+token.txt
+state.json
+gateway.log
+*.log
+node_modules/
+.tmp/

@@ -1,0 +1,28 @@
+# dsh-go-sensenova-pool 的 bundle patch：装进 profile 后自动生效。
+# 1) 引擎插件：拉起本地 Key 池网关，并把网关 token 同步进凭据库
+# 2) 模型路由：把池子当成一个 OpenAI 兼容 provider 暴露给 DSH
+- insert:
+    - id: dsh-go-sensenova-pool
+      name: dsh-go-sensenova-pool
+    - id: llm-pi-ai-sensenova-pool
+      name: "@deepseek-ai/dsh-llm-pi-ai/provider"
+      config:
+        provider: sensenova-pool
+        displayName: 商汤 Key 池
+        api: openai-completions
+        baseURL: http://127.0.0.1:8791/v1
+        apiKeyEnv: SENSENOVA_POOL_TOKEN
+        models:
+          - reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+              max: max
+            id: deepseek-flash
+            name: DeepSeek Flash · 商汤 Key 池
+            contextWindow: 1048576
+            maxTokens: 393216
+            input:
+              - text
+              - image
