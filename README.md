@@ -4,6 +4,8 @@
 
 为 dsh-go 做了原生面板：在「全部功能」或对话详情页的「插件」页签里打开，能看池子状态、导入 Key 文件、手动重新加载。
 
+插件启动时会把「商汤 Key 池」渠道自动写进引擎的模型配置：在 `设置 › 模型 › 自定义` 里能看到它和 6 个模型，打开它可以直接改 Key/模型。已有同名渠道时插件不会覆盖你改过的配置。
+
 > 默认适配商汤 SenseTime（`https://token.sensenova.cn/v1`），上游地址和兜底模型都可通过环境变量改，任何 OpenAI 兼容服务都能用。
 
 ## 安装
@@ -31,6 +33,9 @@ dsh plugin --profile web add dsh-go-sensenova-pool
 
 1. 把 Key 一行一个写进 `~/.dsh/sensenova-pool/keys.txt`，`#` 开头是注释。
 2. 在 App 里打开「商汤 Key 池」面板 → **导入 Key 文件**，选本地 txt。App 只把文件内容交给当前主机，不读你的其他文件。
+
+重启后插件会自动在 `设置 › 模型 › 自定义` 里创建「商汤 Key 池」渠道（基址 `http://127.0.0.1:8791/v1`，Key 引用 `SENSENOVA_POOL_TOKEN`），没有自动出现时可以手动点「添加渠道」：
+协议 OpenAI 兼容，地址 `http://127.0.0.1:8791/v1`，API Key 填 `~/.dsh/sensenova-pool/token.txt` 里的内容。
 
 然后在「选择模型」里选 **商汤 Key 池** 分组下的模型，目前提供：
 
@@ -87,7 +92,7 @@ curl -X POST -H "Authorization: Bearer $(cat ~/.dsh/sensenova-pool/token.txt)" 1
 ## 已知限制
 
 - 原生面板需要主机带 dsh-go 桥接（手机本机引擎自带）；远程主机只有网关能力。
-- 模型目录在 `cordis.patch.yml` 里声明；上游新增模型时改这里即可。
+- 模型目录写在 `lib/index.js` 的 `providerProfile()` 里；上游新增模型时改那里再发布新版本。
 - 只在 dsh-go 0.3.x + 商汤上游实测过。
 
 ## License
