@@ -2,7 +2,7 @@
 
 把一大串 OpenAI 兼容 API Key 组成池子，本地起一个网关替 DSH 发请求：**限流、失效、额度用完时自动换 Key**，模型回复不断连。
 
-为 dsh-go 做了原生界面：输入框上方一条状态条显示还有多少 Key 可用，点开面板能导入 Key 文件、看池子状态、手动重新加载。
+为 dsh-go 做了原生面板：在「全部功能」或对话详情页的「插件」页签里打开，能看池子状态、导入 Key 文件、手动重新加载。
 
 > 默认适配商汤 SenseTime（`https://token.sensenova.cn/v1`），上游地址和兜底模型都可通过环境变量改，任何 OpenAI 兼容服务都能用。
 
@@ -32,7 +32,16 @@ dsh plugin --profile web add dsh-go-sensenova-pool
 1. 把 Key 一行一个写进 `~/.dsh/sensenova-pool/keys.txt`，`#` 开头是注释。
 2. 在 App 里打开「商汤 Key 池」面板 → **导入 Key 文件**，选本地 txt。App 只把文件内容交给当前主机，不读你的其他文件。
 
-然后在模型选择里选 **DeepSeek Flash · 商汤 Key 池**。
+然后在「选择模型」里选 **商汤 Key 池** 分组下的模型，目前提供：
+
+- DeepSeek Flash（默认）
+- SenseNova 6.9 Flash
+- SenseNova 6.8 Flash
+- SenseNova 6.8 Flash Lite
+- GLM-5.3
+- Kimi K3
+
+每个模型都支持 不思考 / 低 / 中 / 高 / 最高 五档思考深度。
 
 ## 换 Key 规则
 
@@ -77,8 +86,8 @@ curl -X POST -H "Authorization: Bearer $(cat ~/.dsh/sensenova-pool/token.txt)" 1
 
 ## 已知限制
 
-- 原生状态条和面板需要主机带 dsh-go 桥接（手机本机引擎自带）；远程主机只有网关能力。
-- 模型目录在 `cordis.patch.yml` 里声明，目前默认商汤的 `deepseek-flash`。
+- 原生面板需要主机带 dsh-go 桥接（手机本机引擎自带）；远程主机只有网关能力。
+- 模型目录在 `cordis.patch.yml` 里声明；上游新增模型时改这里即可。
 - 只在 dsh-go 0.3.x + 商汤上游实测过。
 
 ## License

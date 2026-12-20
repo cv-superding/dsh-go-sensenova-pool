@@ -26,3 +26,66 @@
             input:
               - text
               - image
+          - reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+              max: max
+            id: sensenova-6.9-flash
+            name: SenseNova 6.9 Flash · 商汤 Key 池
+            contextWindow: 1048576
+            maxTokens: 393216
+            input:
+              - text
+              - image
+          - reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+              max: max
+            id: sensenova-6.8-flash
+            name: SenseNova 6.8 Flash · 商汤 Key 池
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+              max: max
+            id: sensenova-6.8-flash-lite
+            name: SenseNova 6.8 Flash Lite · 商汤 Key 池
+            contextWindow: 262144
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+              max: max
+            id: glm-5.3
+            name: GLM-5.3 · 商汤 Key 池
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+          - reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+              max: max
+            id: kimi-k3
+            name: Kimi K3 · 商汤 Key 池
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
