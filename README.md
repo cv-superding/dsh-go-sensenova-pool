@@ -8,13 +8,20 @@
 
 ## 安装
 
-插件市场里搜索 `dsh-go-sensenova-pool` 安装即可。手动安装：
+**从 GitHub 安装**（目前推荐，尚未发布到 npm）：
+
+```sh
+git clone https://github.com/cv-superding/dsh-go-sensenova-pool.git
+dsh plugin --profile web add "$PWD/dsh-go-sensenova-pool"
+```
+
+发布到 npm 后也可以：
 
 ```sh
 dsh plugin --profile web add dsh-go-sensenova-pool
 ```
 
-装完在 App 的「引擎」页重启一次引擎，让引擎侧插件和模型路由生效。
+装完在 App 的「引擎」页重启一次引擎，让引擎侧插件和模型路由生效。数据目录默认 `~/.dsh/sensenova-pool/`，与插件代码目录分开，升级插件不会丢 Key。
 
 ## 准备 Key
 
