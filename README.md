@@ -80,6 +80,9 @@ dsh plugin --profile web add dsh-go-sensenova-pool
 | `SENSENOVA_POOL_NET_BACKOFF_MS` | `1000` | 网络错误退避基数 |
 | `SENSENOVA_POOL_NET_BACKOFF_MAX_MS` | `8000` | 单次退避上限 |
 | `SENSENOVA_POOL_NET_BACKOFF_AFTER` | `2` | 连续几次网络错误后才开始退避 |
+| `SENSENOVA_POOL_RACE_WIDTH` | `4` | 失败后并行抢几个 Key（1 关闭并行） |
+| `SENSENOVA_POOL_RACE_AFTER` | `2` | 前面失败几次后开始并行抢 |
+| `SENSENOVA_POOL_RACE_STAGGER_MS` | `150` | 并行请求之间错开多久发出 |
 | `SENSENOVA_POOL_STRIP_REASONING` | 默认开；`0` 关闭 | 剥掉历史 assistant 消息里重放的 reasoning 字段，省 token 且避免模型反复重述旧分析 |
 | `SENSENOVA_POOL_DATA_DIR` | `~/.dsh/sensenova-pool` | 数据目录 |
 
